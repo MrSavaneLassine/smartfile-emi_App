@@ -1,0 +1,27 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Accueil')}"></head>
+<body><main>
+<div class="top"><h1>Bonjour <span th:text="${prenom}"></span></h1></div>
+<div class="erreur" th:if="${erreur}" th:text="${erreur}"></div>
+<div class="info" th:if="${info}" th:text="${info}"></div>
+<div class="info" th:unless="${emailVerifie}">Confirmez votre adresse e-mail (lien reçu) avant de réserver.</div>
+<div class="card" th:each="v : ${vues}">
+  <p th:text="${v.jour}" style="color:var(--mu)"></p>
+  <div class="grand" th:text="${v.creneau.libelle}"></div>
+  <span class="pastille" th:classappend="${v.resa.statut.name()}" th:text="${v.resa.statut.name() == 'VALIDE' ? '✓ Valide' : v.resa.statut.name() == 'UTILISEE' ? 'Utilisée' : 'Annulée'}"></span>
+  <a class="btn" th:href="@{'/ticket#j-' + ${v.resa.jour}}">Voir mon ticket</a>
+  <div th:if="${v.modifiable}">
+    <a class="btn sec" th:href="@{/creneaux(changer=true)}">Changer de créneau</a>
+    <form th:action="@{/reservations/annuler}" method="post" onsubmit="return confirm('Annuler votre réservation ?')">
+      <input type="hidden" name="resaId" th:value="${v.resa.id}"><button class="btn danger">Annuler</button></form>
+  </div>
+  <p class="info">Tolérance de 5 minutes avant et après votre créneau.</p>
+</div>
+<div class="card" th:if="${peutReserver}">
+  <h2>Repas du <span th:text="${jourLibelle}"></span></h2>
+  <p th:if="${demainClos}">Les réservations pour demain sont closes.</p>
+  <span class="pastille DISPONIBLE">Modifiable jusqu’au <span th:text="${limite}"></span></span>
+  <a class="btn" th:href="@{/creneaux}">Réserver mon repas</a>
+  <ol><li>Choisissez un créneau</li><li>Recevez votre QR code</li><li>Présentez-vous dans votre créneau</li></ol>
+</div>
+</main><nav th:replace="~{fragments :: navEtudiant('accueil')}"></nav></body></html>

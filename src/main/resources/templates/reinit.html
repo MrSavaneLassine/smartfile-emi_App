@@ -1,0 +1,9 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Nouveau mot de passe')}"></head>
+<body><main><h1>Nouveau mot de passe</h1>
+<form class="card" th:action="@{/mot-de-passe/reinitialiser}" method="post">
+  <div class="erreur" th:if="${erreur}" th:text="${erreur}"></div>
+  <input type="hidden" name="token" th:value="${token}">
+  <label>Mot de passe (8 caractères minimum)</label><input name="motDePasse" type="password" minlength="8" required>
+  <button class="btn">Enregistrer</button>
+</form></main></body></html>

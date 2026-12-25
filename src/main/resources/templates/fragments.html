@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(titre)">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title th:text="${titre} + ' – SmartFile EMI'">SmartFile EMI</title><link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<nav th:fragment="navEtudiant(actif)" class="nav">
+  <a th:href="@{/}" th:classappend="${actif == 'accueil'} ? 'actif'">Accueil</a>
+  <a th:href="@{/ticket}" th:classappend="${actif == 'ticket'} ? 'actif'">Mon ticket</a>
+  <form th:action="@{/logout}" method="post"><button class="lien">Déconnexion</button></form>
+</nav>
+<nav th:fragment="navAdmin(actif)" class="side">
+  <b>SmartFile EMI</b>
+  <a th:href="@{/admin/dashboard}" th:classappend="${actif == 'dash'} ? 'actif'">Tableau de bord</a>
+  <a th:href="@{/admin/parametres}" th:classappend="${actif == 'param'} ? 'actif'">Paramètres</a>
+  <a th:href="@{/admin/comptes}" th:classappend="${actif == 'comptes'} ? 'actif'">Rôles et comptes</a>
+  <a th:href="@{/admin/export.csv}">Export CSV</a>
+  <form th:action="@{/logout}" method="post" style="margin-left:auto"><button>Déconnexion</button></form>
+</nav>
+</body></html>

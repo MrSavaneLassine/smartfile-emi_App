@@ -1,0 +1,23 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Tableau de bord')}"></head>
+<body><nav th:replace="~{fragments :: navAdmin('dash')}"></nav>
+<meta http-equiv="refresh" content="30">
+<main class="large"><h1>Tableau de bord</h1>
+<form method="get" style="display:flex;gap:8px;max-width:420px"><input type="date" name="jour" th:value="${jour}"><button class="btn" style="margin:0;width:140px">Afficher</button><a class="btn sec" style="margin:0;width:160px" th:href="@{/admin/export.csv(jour=${jour})}">Exporter CSV</a></form>
+<p style="color:var(--mu)">Dernière mise à jour : <span th:text="${maj}"></span> (actualisation toutes les 30 s)</p>
+<div class="kpis">
+ <div class="kpi"><span>Réservations</span><b th:text="${d.reservations}"></b></div>
+ <div class="kpi"><span>Passages</span><b th:text="${d.passages}"></b></div>
+ <div class="kpi"><span>Taux de présence</span><b th:text="${d.presence} + ' %'"></b></div>
+ <div class="kpi"><span>Conformité au créneau</span><b th:text="${d.conformite} + ' %'"></b></div>
+</div>
+<div class="card"><h2>Réservations et passages par créneau</h2>
+ <table><tr><th>Créneau</th><th>Réservations / capacité</th><th style="width:40%">Remplissage</th><th>Passages</th><th>Présence</th></tr>
+ <tr th:each="l : ${d.lignes}"><td th:text="${l.libelle}"></td><td th:text="${l.reservations} + ' / ' + ${l.capacite}"></td>
+  <td><div class="barre"><i th:style="'width:' + (${l.capacite} == 0 ? 0 : ${l.reservations} * 100 / ${l.capacite}) + '%'"></i></div></td>
+  <td th:text="${l.passages}"></td><td th:text="${l.presence} + ' %'"></td></tr></table>
+ <p th:if="${d.lignes.empty}">Aucun créneau pour ce jour.</p></div>
+<div class="card"><h2>Refus par motif</h2>
+ <p th:if="${d.refus.empty}">Aucun refus.</p>
+ <div th:each="m : ${d.refus}"><span th:text="${m.motif} + ' : ' + ${m.n}"></span><div class="barre"><i th:style="'width:' + ${m.pct} + '%'"></i></div></div></div>
+</main></body></html>

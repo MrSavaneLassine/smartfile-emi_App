@@ -1,0 +1,31 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Choix du créneau')}"></head>
+<body><main>
+<h1>Choisir un créneau</h1><p><b th:text="${jourLibelle}"></b> <span class="pastille DISPONIBLE" id="live">● En direct</span></p>
+<div class="erreur" id="hors" hidden>Les données affichées peuvent être obsolètes. Réservation bloquée.</div>
+<form th:action="@{/recapitulatif}" method="get" id="f">
+  <input type="hidden" name="changer" th:value="${changer}">
+  <label class="slot" th:each="c : ${creneaux}" th:id="'s-' + ${c.id}" th:classappend="${c.niveau == 'COMPLET'} ? 'complet'">
+    <input type="radio" name="creneau" th:value="${c.id}" th:disabled="${c.niveau == 'COMPLET'}" th:checked="${c.id == courant}">
+    <span><b th:text="${c.libelle}"></b><br><span class="reste-txt" th:text="${c.places} + ' places restantes'"></span></span>
+    <span class="reste"><span class="pastille" th:classappend="${c.niveau}" th:text="${c.niveau == 'COMPLET' ? '⊘ Complet' : c.niveau == 'PRESQUE' ? '▲ Presque complet' : '✓ Disponible'}"></span>
+      <span class="jauge" th:classappend="${c.niveau}"><i th:style="'width:' + ${c.taux} + '%'"></i></span></span>
+  </label>
+  <button class="btn" id="go" disabled>Continuer</button>
+</form>
+<a class="btn sec" th:href="@{/}">Retour</a>
+</main>
+<script th:inline="javascript">
+const jour=/*[[${jour}]]*/'';const LBL={COMPLET:'⊘ Complet',PRESQUE:'▲ Presque complet',DISPONIBLE:'✓ Disponible'};
+const f=document.getElementById('f'),go=document.getElementById('go');
+function maj(){go.disabled=!f.querySelector('input[name=creneau]:checked');}f.addEventListener('change',maj);maj();
+async function sonder(){try{const r=await fetch('/api/creneaux?jour='+jour);if(!r.ok)throw 0;const l=await r.json();
+ document.getElementById('hors').hidden=true;
+ l.forEach(c=>{const el=document.getElementById('s-'+c.id);if(!el)return;const taux=Math.round(c.capacite?(c.capacite-c.places)*100/c.capacite:0);
+  el.querySelector('.reste-txt').textContent=c.places+' places restantes';
+  const p=el.querySelector('.pastille');p.className='pastille '+c.niveau;p.textContent=LBL[c.niveau];
+  el.querySelector('.jauge').className='jauge '+c.niveau;el.querySelector('.jauge i').style.width=taux+'%';
+  el.classList.toggle('complet',c.niveau==='COMPLET');const rb=el.querySelector('input');rb.disabled=c.niveau==='COMPLET';if(rb.disabled&&rb.checked){rb.checked=false;maj();}});
+}catch(e){document.getElementById('hors').hidden=false;go.disabled=true;}}
+setInterval(sonder,5000);
+</script></body></html>

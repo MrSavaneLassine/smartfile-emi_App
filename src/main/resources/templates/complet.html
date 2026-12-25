@@ -1,0 +1,6 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Créneau complet')}"></head>
+<body><main><div class="card"><h1 style="color:var(--er)">⊘ Créneau complet</h1><p th:text="${message}"></p>
+  <form th:each="v : ${voisins}" th:action="@{/recapitulatif}" method="get"><input type="hidden" name="creneau" th:value="${v.id}">
+    <button class="btn sec" th:text="${v.libelle} + ' – ' + ${v.places} + ' places'"></button></form>
+  <a class="btn" th:href="@{/creneaux}">Retour à la grille</a></div></main></body></html>

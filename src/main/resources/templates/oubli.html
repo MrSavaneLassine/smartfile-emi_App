@@ -1,0 +1,7 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Mot de passe oublié')}"></head>
+<body><main><h1>Mot de passe oublié</h1>
+<form class="card" th:action="@{/mot-de-passe/oublie}" method="post">
+  <label>Adresse institutionnelle</label><input name="email" type="email" required>
+  <button class="btn">Envoyer le lien</button><a class="btn sec" th:href="@{/login}">Retour</a>
+</form></main></body></html>

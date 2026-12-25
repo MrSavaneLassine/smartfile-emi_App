@@ -1,0 +1,8 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Comptes')}"></head>
+<body><nav th:replace="~{fragments :: navAdmin('comptes')}"></nav>
+<main class="large"><h1>Rôles et comptes</h1>
+<div class="info" th:if="${info}" th:text="${info}"></div><div class="erreur" th:each="e : ${erreurs}" th:text="${e}"></div>
+<div class="card"><table><tr><th>E-mail</th><th>Matricule</th><th>Nom</th><th>Rôle</th><th></th></tr>
+<tr th:each="u : ${comptes}"><td th:text="${u.email}"></td><td th:text="${u.matricule}"></td><td th:text="${u.prenom} + ' ' + ${u.nom}"></td>
+ <td colspan="2"><form th:action="@{/admin/comptes/role}" method="post" style="display:flex;gap:8px"><input type="hidden" name="id" th:value="${u.id}"><select name="role" style="min-height:36px"><option th:each="r : ${roles}" th:value="${r}" th:text="${r}" th:selected="${r == u.role}"></option></select><button class="lien">Appliquer</button></form></td></tr></table></div></main></body></html>

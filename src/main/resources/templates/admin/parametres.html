@@ -1,0 +1,23 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Paramètres')}"></head>
+<body><nav th:replace="~{fragments :: navAdmin('param')}"></nav>
+<main class="large"><h1>Paramètres et créneaux</h1>
+<div class="info" th:if="${info}" th:text="${info}"></div>
+<div class="erreur" th:each="e : ${erreurs}" th:text="${e}"></div>
+<form class="card" th:action="@{/admin/parametres}" method="post">
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+  <div><label>Heure d’ouverture</label><input type="time" name="ouverture" th:value="${#temporals.format(p.heureOuverture,'HH:mm')}"><small>08h00–16h00</small></div>
+  <div><label>Heure de fermeture</label><input type="time" name="fermeture" th:value="${#temporals.format(p.heureFermeture,'HH:mm')}"><small>09h00–18h00</small></div>
+  <div><label>Durée d’un créneau (min)</label><input type="number" name="duree" th:value="${p.dureeCreneau}"><small>5–60, diviseur de la durée d’ouverture</small></div>
+  <div><label>Capacité par défaut</label><input type="number" name="capacite" th:value="${p.capaciteDefaut}"><small>1–500</small></div>
+  <div><label>Heure limite</label><input type="time" name="heureLimite" th:value="${#temporals.format(p.heureLimite,'HH:mm')}"></div>
+  <div><label>Jours avant le repas</label><input type="number" name="joursAvant" th:value="${p.joursAvantLimite}"><small>0–7 (1 = la veille)</small></div>
+  <div><label>Tolérance (min)</label><input type="number" name="tolerance" th:value="${p.tolerance}"><small>0–15</small></div>
+  <div><label>Domaine(s) institutionnel(s)</label><input name="domaine" th:value="${p.domaine}"><small>séparés par des virgules – valeur à fixer par la MOA</small></div>
+ </div><button class="btn" style="width:200px">Enregistrer</button></form>
+<div class="card"><h2>Créneaux du <span th:text="${jour}"></span></h2>
+ <div class="info">Impossible de réduire une capacité sous le nombre de réservations déjà prises.</div>
+ <table><tr><th>Créneau</th><th>Réservés</th><th>Capacité</th><th></th></tr>
+ <tr th:each="c : ${creneaux}"><td th:text="${c.libelle}"></td><td th:text="${c.nbReservations}"></td>
+  <td colspan="2"><form th:action="@{/admin/creneaux/capacite}" method="post" style="display:flex;gap:8px"><input type="hidden" name="id" th:value="${c.id}"><input type="number" name="capacite" th:value="${c.capacite}" style="width:110px;min-height:36px"><button class="lien">Modifier</button></form></td></tr></table></div>
+</main></body></html>

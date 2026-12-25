@@ -1,0 +1,16 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Connexion')}"></head>
+<body><main>
+<div class="top"><h1>SmartFile EMI</h1><p>Réservez votre créneau au restaurant</p></div>
+<form class="card" th:action="@{/login}" method="post">
+  <div class="erreur" th:if="${param.error}">Identifiants incorrects</div>
+  <div class="erreur" th:if="${param.locked}">Trop de tentatives, réessayez dans quelques minutes</div>
+  <div class="info" th:if="${param.logout}">Vous êtes déconnecté.</div>
+  <label for="u">Adresse institutionnelle</label><input id="u" name="username" type="email" autocomplete="username" required>
+  <label for="p">Mot de passe</label><input id="p" name="password" type="password" autocomplete="current-password" required>
+  <label><input type="checkbox" name="remember-me" style="display:inline-block;width:22px"> Rester connecté (7 jours)</label>
+  <button class="btn">Se connecter</button>
+  <a class="btn sec" th:href="@{/inscription}">Créer mon compte</a>
+  <p><a th:href="@{/mot-de-passe/oublie}">Mot de passe oublié ?</a></p>
+  <p style="font-size:12px;color:var(--mu)">Données traitées conformément à la loi 09-08, conservées 90 jours. Connexion HTTPS obligatoire en production.</p>
+</form></main></body></html>

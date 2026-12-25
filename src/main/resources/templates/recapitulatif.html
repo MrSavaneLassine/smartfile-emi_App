@@ -1,0 +1,9 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Récapitulatif')}"></head>
+<body><main><h1>Confirmer</h1>
+<form class="card" method="post" th:action="${changer} ? @{/reservations/changer} : @{/reservations}" onsubmit="this.querySelector('button').disabled=true;this.querySelector('button').textContent='Réservation en cours…'">
+  <p>Jour : <b th:text="${jourLibelle}"></b></p><p>Créneau : <b th:text="${c.libelle}"></b></p><p>Modifiable jusqu’au <b th:text="${limite}"></b></p>
+  <input type="hidden" name="creneauId" th:value="${c.id}"><input type="hidden" name="resaId" th:if="${changer}" th:value="${resaId}">
+  <button class="btn">Confirmer</button>
+  <a class="btn sec" th:href="@{/creneaux(changer=${changer})}">Modifier mon choix</a>
+</form></main></body></html>

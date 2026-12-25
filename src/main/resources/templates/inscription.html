@@ -1,0 +1,13 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Inscription')}"></head>
+<body><main><h1>Créer mon compte</h1>
+<form class="card" th:action="@{/inscription}" method="post">
+  <div class="info">Utilisez votre adresse institutionnelle. Un lien de confirmation vous sera envoyé.</div>
+  <div class="erreur" th:if="${erreur}" th:text="${erreur}"></div>
+  <label>Adresse institutionnelle</label><input name="email" type="email" th:value="${email}" required>
+  <label>Prénom</label><input name="prenom" required><label>Nom</label><input name="nom" required>
+  <label>Matricule</label><input name="matricule" required>
+  <label>Mot de passe (8 caractères minimum)</label><input name="motDePasse" type="password" minlength="8" required>
+  <label><input type="checkbox" name="cgu" value="true"> J’accepte la notice d’information (loi 09-08 : finalité réservation, données conservées 90 jours)</label>
+  <button class="btn">Créer mon compte</button><a class="btn sec" th:href="@{/login}">Retour</a>
+</form></main></body></html>

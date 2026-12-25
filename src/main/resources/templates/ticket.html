@@ -1,0 +1,19 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Mon ticket')}"></head>
+<body><main>
+<span class="pastille DISPONIBLE" id="off" hidden>● Hors ligne : ticket en cache</span>
+<div class="card" style="text-align:center" th:each="v : ${vues}" th:id="'j-' + ${v.resa.jour}">
+  <p style="color:var(--mu);margin:0" th:text="${v.jour}"></p>
+  <div class="grand" th:text="${v.creneau.libelle}"></div>
+  <span class="pastille" th:classappend="${v.resa.statut.name()}" th:text="${v.resa.statut.name() == 'VALIDE' ? '✓ Valide' : 'Utilisée à ' + v.heurePasse}"></span>
+  <img class="qr" th:classappend="${v.resa.statut.name() == 'UTILISEE'} ? 'grise'" th:src="${v.qr}" alt="QR code de votre ticket">
+  <p><b>Présentez ce code à l’entrée</b><br>Passage unique · tolérance 5 min</p>
+  <div th:if="${v.modifiable}"><a class="btn sec" th:href="@{/creneaux(changer=true)}">Changer de créneau</a>
+    <form th:action="@{/reservations/annuler}" method="post" onsubmit="return confirm('Annuler votre réservation ?')"><input type="hidden" name="resaId" th:value="${v.resa.id}"><button class="btn danger">Annuler</button></form>
+    <p style="font-size:13px;color:var(--mu)">Modifiable jusqu’au <span th:text="${v.limite}"></span></p></div>
+</div>
+</main><nav th:replace="~{fragments :: navEtudiant('ticket')}"></nav>
+<script>
+if('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
+if(!navigator.onLine) document.getElementById('off').hidden=false;
+</script></body></html>
