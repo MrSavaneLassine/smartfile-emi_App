@@ -11,7 +11,9 @@ function afficher(v){
   timer=setTimeout(fermer,v.accepte?2000:4000);   // vert 2 s, rouge 4 s (EF-13)
 }
 $('suiv').onclick=fermer;
-function onScan(txt){const n=Date.now();if(busy||(txt===last&&n-lastT<1000))return;last=txt;lastT=n;busy=true;   // anti-rebond 1 s
+function onScan(txt){const n=Date.now();
+  if(txt===last&&n-lastT<3000){lastT=n;return;}  // même code encore visible : ignoré
+  if(busy)return;last=txt;lastT=n;busy=true;
   post('/api/controle/scan',{contenu:txt}).then(afficher).catch(()=>{busy=false;});}
 function demarrer(){scanner=new Html5Qrcode('lecteur');
   scanner.start({facingMode:'environment'},{fps:10,qrbox:240},onScan).catch(()=>{$('cam').hidden=false;});}

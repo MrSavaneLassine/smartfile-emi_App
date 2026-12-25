@@ -15,4 +15,15 @@ public class MailService {
     if (s == null) { LOG.info("\n=== E-MAIL (non envoyé, mode dev) ===\nÀ : {}\nObjet : {}\n{}\n====================================", a, sujet, texte); return; }
     SimpleMailMessage m = new SimpleMailMessage(); m.setTo(a); m.setSubject(sujet); m.setText(texte); s.send(m);
   }
+  public void envoyerTicket(String a, String texte, byte[] png) {
+  JavaMailSender s = sender.getIfAvailable();
+  if (s == null) { LOG.info("E-mail du ticket non envoyé (pas de SMTP) : {}", a); return; }
+  try {
+    var m = s.createMimeMessage();
+    var h = new org.springframework.mail.javamail.MimeMessageHelper(m, true, "UTF-8");
+    h.setTo(a); h.setSubject("SmartFile EMI - votre ticket"); h.setText(texte);
+    h.addAttachment("ticket-qr.png", new org.springframework.core.io.ByteArrayResource(png));
+    s.send(m);
+  } catch (Exception e) { LOG.warn("Envoi du ticket impossible", e); }
+  }
 }

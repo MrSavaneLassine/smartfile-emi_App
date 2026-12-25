@@ -16,4 +16,7 @@ public class QrService {
       return "data:image/png;base64," + Base64.getEncoder().encodeToString(o.toByteArray());
     } catch (Exception e) { throw new IllegalStateException(e); }
   }
+  public byte[] png(String jeton) {
+  return java.util.Base64.getDecoder().decode(dataUri(jeton).substring("data:image/png;base64,".length()));
+  }
 }

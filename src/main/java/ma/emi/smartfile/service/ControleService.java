@@ -43,7 +43,8 @@ public class ControleService {
       Reservation f = resas.findById(r.id).orElseThrow();
       res = new Resultat(false, "Ticket déjà utilisé à " + (f.passeLe == null ? "?" : f.passeLe.format(DateTimeFormatter.ofPattern("HH'h'mm"))));
     }
-    journal.log(type, res.accepte() ? "ACCEPTE" : "REFUSE", res.accepte() ? null : res.motif(), agent, ref);
+    journal.log(type, res.accepte() ? "ACCEPTE" : "REFUSE",
+    res.accepte() ? null : res.motif().replaceAll("( ;.*| à .*)$", ""), agent, ref);
     if (!res.accepte()) return new Verdict(false, res.motif(), null, null);
     String prenom = users.findByMatricule(r.matricule).map(u -> u.prenom).orElse("");
     return new Verdict(true, res.motif(), prenom, c.getLibelle()); // seul le prénom est exposé (CT-05)
